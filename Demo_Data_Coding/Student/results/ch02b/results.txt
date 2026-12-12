@@ -1,0 +1,38 @@
+  urban   income.n income.mean income.median  income.sd
+1     0  97.000000    5.796237      5.676000   2.268546
+2     1 103.000000    7.772087      6.944000   3.146746
+           income         edu        size
+income  1.0000000  0.64602978 -0.29249747
+edu     0.6460298  1.00000000 -0.07246924
+size   -0.2924975 -0.07246924  1.00000000
+
+	Welch Two Sample t-test
+
+data:  income by urban
+t = -5.1154, df = 185.59, p-value = 7.767e-07
+alternative hypothesis: true difference in means between group 0 and group 1 is not equal to 0
+95 percent confidence interval:
+ -2.737859 -1.213841
+sample estimates:
+mean in group 0 mean in group 1 
+       5.796237        7.772087 
+
+R version 4.5.1 (2025-06-13)
+Platform: aarch64-apple-darwin20
+Running under: macOS 27.2.1
+
+Matrix products: default
+BLAS:   /Library/Frameworks/R.framework/Versions/4.5-arm64/Resources/lib/libRblas.0.dylib 
+LAPACK: /Library/Frameworks/R.framework/Versions/4.5-arm64/Resources/lib/libRlapack.dylib;  LAPACK version 3.12.1
+
+locale:
+[1] C.UTF-8/C.UTF-8/C.UTF-8/C/C.UTF-8/C.UTF-8
+
+time zone: Asia/Ho_Chi_Minh
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+loaded via a namespace (and not attached):
+[1] compiler_4.5.1

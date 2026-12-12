@@ -1,0 +1,40 @@
+Call:
+nnet::multinom(formula = mode ~ income, data = d, trace = FALSE)
+
+Coefficients:
+    (Intercept)     income
+Bus   0.8027117 -0.2154477
+Car  -0.3855881  0.3609047
+
+Std. Errors:
+    (Intercept)     income
+Bus   0.2238145 0.09151944
+Car   0.2508191 0.08798532
+
+Residual Deviance: 913.2328 
+AIC: 921.2328 
+    (Intercept)    income
+Bus   2.2315841 0.8061805
+Car   0.6800506 1.4346267
+       Bike       Bus       Car
+1 0.2649232 0.4766127 0.2584641
+2 0.2073259 0.1954321 0.5972420
+R version 4.5.1 (2025-06-13)
+Platform: aarch64-apple-darwin20
+Running under: macOS 27.2.1
+
+Matrix products: default
+BLAS:   /Library/Frameworks/R.framework/Versions/4.5-arm64/Resources/lib/libRblas.0.dylib 
+LAPACK: /Library/Frameworks/R.framework/Versions/4.5-arm64/Resources/lib/libRlapack.dylib;  LAPACK version 3.12.1
+
+locale:
+[1] C.UTF-8/C.UTF-8/C.UTF-8/C/C.UTF-8/C.UTF-8
+
+time zone: Asia/Ho_Chi_Minh
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+loaded via a namespace (and not attached):
+[1] VGAM_1.1-13    compiler_4.5.1 nnet_7.3-20    splines_4.5.1  stats4_4.5.1  

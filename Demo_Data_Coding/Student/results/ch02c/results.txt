@@ -1,0 +1,54 @@
+
+Call:
+lm(formula = ln_income ~ edu + urban + size, data = d)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-0.72787 -0.17178 -0.00739  0.15199  0.84089 
+
+Coefficients:
+             Estimate Std. Error t value Pr(>|t|)    
+(Intercept)  0.936728   0.077957  12.016  < 2e-16 ***
+edu          0.085599   0.005576  15.350  < 2e-16 ***
+urban        0.263600   0.035629   7.398 3.95e-12 ***
+size        -0.063699   0.010531  -6.048 7.28e-09 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 0.2514 on 196 degrees of freedom
+Multiple R-squared:  0.6427,	Adjusted R-squared:  0.6372 
+F-statistic: 117.5 on 3 and 196 DF,  p-value: < 2.2e-16
+
+Analysis of Variance Table
+
+Model 1: ln_income ~ edu
+Model 2: ln_income ~ edu + urban + size
+  Res.Df    RSS Df Sum of Sq      F    Pr(>F)    
+1    198 17.987                                  
+2    196 12.383  2    5.6033 44.343 < 2.2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+                  2.5 %      97.5 %
+(Intercept)  0.78298557  1.09047119
+edu          0.07460170  0.09659690
+urban        0.19333378  0.33386640
+size        -0.08446813 -0.04292945
+R version 4.5.1 (2025-06-13)
+Platform: aarch64-apple-darwin20
+Running under: macOS 27.2.1
+
+Matrix products: default
+BLAS:   /Library/Frameworks/R.framework/Versions/4.5-arm64/Resources/lib/libRblas.0.dylib 
+LAPACK: /Library/Frameworks/R.framework/Versions/4.5-arm64/Resources/lib/libRlapack.dylib;  LAPACK version 3.12.1
+
+locale:
+[1] C.UTF-8/C.UTF-8/C.UTF-8/C/C.UTF-8/C.UTF-8
+
+time zone: Asia/Ho_Chi_Minh
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+loaded via a namespace (and not attached):
+[1] compiler_4.5.1

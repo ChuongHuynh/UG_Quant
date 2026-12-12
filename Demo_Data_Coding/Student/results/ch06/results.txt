@@ -1,0 +1,39 @@
+Call:
+MASS::polr(formula = sat ~ quality, data = d, Hess = TRUE, method = "logistic")
+
+Coefficients:
+         Value Std. Error t value
+quality 0.6808    0.08027   8.482
+
+Intercepts:
+            Value   Std. Error t value
+Low|Medium  -0.3188  0.0960    -3.3220
+Medium|High  0.7936  0.1015     7.8184
+
+Residual Deviance: 991.2093 
+AIC: 997.2093 
+ quality 
+1.975414 
+        Low    Medium      High
+1 0.5895109 0.2242035 0.1862856
+2 0.2690178 0.2591456 0.4718366
+R version 4.5.1 (2025-06-13)
+Platform: aarch64-apple-darwin20
+Running under: macOS 27.2.1
+
+Matrix products: default
+BLAS:   /Library/Frameworks/R.framework/Versions/4.5-arm64/Resources/lib/libRblas.0.dylib 
+LAPACK: /Library/Frameworks/R.framework/Versions/4.5-arm64/Resources/lib/libRlapack.dylib;  LAPACK version 3.12.1
+
+locale:
+[1] C.UTF-8/C.UTF-8/C.UTF-8/C/C.UTF-8/C.UTF-8
+
+time zone: Asia/Ho_Chi_Minh
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+loaded via a namespace (and not attached):
+[1] MASS_7.3-65    VGAM_1.1-13    compiler_4.5.1 nnet_7.3-20    splines_4.5.1 
+[6] stats4_4.5.1  

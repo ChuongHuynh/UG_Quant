@@ -1,0 +1,68 @@
+
+Call:
+glm(formula = join ~ income + edu, family = binomial(link = "logit"), 
+    data = d)
+
+Coefficients:
+            Estimate Std. Error z value Pr(>|z|)    
+(Intercept) -3.20720    0.50671  -6.330 2.46e-10 ***
+income       0.37491    0.05495   6.823 8.93e-12 ***
+edu          0.10756    0.03561   3.021  0.00252 ** 
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for binomial family taken to be 1)
+
+    Null deviance: 546.08  on 399  degrees of freedom
+Residual deviance: 483.82  on 397  degrees of freedom
+AIC: 489.82
+
+Number of Fisher Scoring iterations: 4
+
+
+Call:
+glm(formula = join ~ income + edu, family = binomial(link = "probit"), 
+    data = d)
+
+Coefficients:
+            Estimate Std. Error z value Pr(>|z|)    
+(Intercept) -1.96969    0.29718  -6.628 3.40e-11 ***
+income       0.23072    0.03260   7.077 1.47e-12 ***
+edu          0.06587    0.02145   3.072  0.00213 ** 
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for binomial family taken to be 1)
+
+    Null deviance: 546.08  on 399  degrees of freedom
+Residual deviance: 483.48  on 397  degrees of freedom
+AIC: 489.48
+
+Number of Fisher Scoring iterations: 4
+
+   df      AIC
+ml  3 489.8240
+mp  3 489.4836
+        1         2 
+0.2374582 0.5824808 
+AME_income.income 
+       0.07811101 
+R version 4.5.1 (2025-06-13)
+Platform: aarch64-apple-darwin20
+Running under: macOS 27.2.1
+
+Matrix products: default
+BLAS:   /Library/Frameworks/R.framework/Versions/4.5-arm64/Resources/lib/libRblas.0.dylib 
+LAPACK: /Library/Frameworks/R.framework/Versions/4.5-arm64/Resources/lib/libRlapack.dylib;  LAPACK version 3.12.1
+
+locale:
+[1] C.UTF-8/C.UTF-8/C.UTF-8/C/C.UTF-8/C.UTF-8
+
+time zone: Asia/Ho_Chi_Minh
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+loaded via a namespace (and not attached):
+[1] compiler_4.5.1

@@ -1,0 +1,63 @@
+
+Call:
+VGAM::vglm(formula = spend ~ income, family = VGAM::tobit(Lower = 0), 
+    data = d)
+
+Coefficients: 
+               Estimate Std. Error z value Pr(>|z|)    
+(Intercept):1 -1.026884   0.110735  -9.273   <2e-16 ***
+(Intercept):2 -0.008031   0.035797  -0.224    0.822    
+income         0.820328   0.029241  28.054   <2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Names of linear predictors: mu, loglink(sd)
+
+Log-likelihood: -637.1429 on 997 degrees of freedom
+
+Number of Fisher scoring iterations: 5 
+
+No Hauck-Donner effect found in any of the estimates
+
+
+Call:
+lm(formula = spend ~ income, data = d)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-3.0277 -0.5357  0.0015  0.4942  3.3149 
+
+Coefficients:
+            Estimate Std. Error t value Pr(>|t|)    
+(Intercept) -0.46701    0.08360  -5.586 3.82e-08 ***
+income       0.69592    0.02305  30.185  < 2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 0.8748 on 498 degrees of freedom
+Multiple R-squared:  0.6466,	Adjusted R-squared:  0.6459 
+F-statistic: 911.2 on 1 and 498 DF,  p-value: < 2.2e-16
+
+[1] 0.19
+                    mu  loglink(sd)
+(Intercept) -1.0268839 -0.008030917
+income       0.8203278  0.000000000
+R version 4.5.1 (2025-06-13)
+Platform: aarch64-apple-darwin20
+Running under: macOS 27.2.1
+
+Matrix products: default
+BLAS:   /Library/Frameworks/R.framework/Versions/4.5-arm64/Resources/lib/libRblas.0.dylib 
+LAPACK: /Library/Frameworks/R.framework/Versions/4.5-arm64/Resources/lib/libRlapack.dylib;  LAPACK version 3.12.1
+
+locale:
+[1] C.UTF-8/C.UTF-8/C.UTF-8/C/C.UTF-8/C.UTF-8
+
+time zone: Asia/Ho_Chi_Minh
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+loaded via a namespace (and not attached):
+[1] VGAM_1.1-13    compiler_4.5.1 splines_4.5.1  stats4_4.5.1  

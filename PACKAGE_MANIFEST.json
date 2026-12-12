@@ -1,11 +1,162 @@
 {
   "prepared_date": "2026-12-12",
-  "purpose": "Student-facing GitHub upload package",
+  "purpose": "Complete self-contained HTML textbook with embedded student downloads",
+  "entrypoint": "index.html",
+  "standalone_html": true,
+  "publishing_source": {
+    "branch": "main",
+    "folder": "/(root)"
+  },
+  "content": {
+    "chapters": [
+      {
+        "chapter": "index",
+        "title": "Giới thiệu",
+        "pre_blocks": 0,
+        "tables": 0,
+        "original_figures": 0,
+        "math_expressions": 0,
+        "code_text_preserved": true,
+        "table_text_preserved": true
+      },
+      {
+        "chapter": "ch01",
+        "title": "Chương 1. Tổng quan",
+        "pre_blocks": 0,
+        "tables": 0,
+        "original_figures": 0,
+        "math_expressions": 0,
+        "code_text_preserved": true,
+        "table_text_preserved": true
+      },
+      {
+        "chapter": "ch02a",
+        "title": "Chương 2A. Giới thiệu R",
+        "pre_blocks": 118,
+        "tables": 1,
+        "original_figures": 0,
+        "math_expressions": 0,
+        "code_text_preserved": true,
+        "table_text_preserved": true
+      },
+      {
+        "chapter": "ch02b",
+        "title": "Chương 2B. Thống kê và tương quan",
+        "pre_blocks": 49,
+        "tables": 4,
+        "original_figures": 2,
+        "math_expressions": 0,
+        "code_text_preserved": true,
+        "table_text_preserved": true
+      },
+      {
+        "chapter": "ch02c",
+        "title": "Chương 2C. Hồi quy và kiểm định",
+        "pre_blocks": 21,
+        "tables": 3,
+        "original_figures": 1,
+        "math_expressions": 0,
+        "code_text_preserved": true,
+        "table_text_preserved": true
+      },
+      {
+        "chapter": "ch03",
+        "title": "Chương 3. Logit và Probit",
+        "pre_blocks": 40,
+        "tables": 3,
+        "original_figures": 0,
+        "math_expressions": 3,
+        "code_text_preserved": true,
+        "table_text_preserved": true
+      },
+      {
+        "chapter": "ch04",
+        "title": "Chương 4. Tobit",
+        "pre_blocks": 24,
+        "tables": 3,
+        "original_figures": 2,
+        "math_expressions": 5,
+        "code_text_preserved": true,
+        "table_text_preserved": true
+      },
+      {
+        "chapter": "ch05",
+        "title": "Chương 5. Multinomial Logit",
+        "pre_blocks": 47,
+        "tables": 2,
+        "original_figures": 0,
+        "math_expressions": 12,
+        "code_text_preserved": true,
+        "table_text_preserved": true
+      },
+      {
+        "chapter": "ch06",
+        "title": "Chương 6. Ordered Logit",
+        "pre_blocks": 7,
+        "tables": 1,
+        "original_figures": 0,
+        "math_expressions": 0,
+        "code_text_preserved": true,
+        "table_text_preserved": true
+      },
+      {
+        "chapter": "ch07",
+        "title": "Chương 7. Hồi quy gộp",
+        "pre_blocks": 19,
+        "tables": 3,
+        "original_figures": 0,
+        "math_expressions": 0,
+        "code_text_preserved": true,
+        "table_text_preserved": true
+      },
+      {
+        "chapter": "ch08",
+        "title": "Chương 8. FEM và REM",
+        "pre_blocks": 92,
+        "tables": 4,
+        "original_figures": 0,
+        "math_expressions": 4,
+        "code_text_preserved": true,
+        "table_text_preserved": true
+      },
+      {
+        "chapter": "supp_a",
+        "title": "Bổ trợ A. Chỉ báo vĩ mô",
+        "pre_blocks": 29,
+        "tables": 3,
+        "original_figures": 0,
+        "math_expressions": 0,
+        "code_text_preserved": true,
+        "table_text_preserved": true
+      },
+      {
+        "chapter": "supp_b",
+        "title": "Bổ trợ B. Trực quan hóa",
+        "pre_blocks": 70,
+        "tables": 2,
+        "original_figures": 21,
+        "math_expressions": 0,
+        "code_text_preserved": true,
+        "table_text_preserved": true
+      }
+    ],
+    "total_code_blocks": 516,
+    "original_figures": 26,
+    "math_expressions": 24,
+    "all_chapter_code_and_tables_preserved": true,
+    "html_bytes": 2898905,
+    "embedded_downloads": 34
+  },
   "files": [
     {
       "path": ".gitignore",
-      "bytes": 381,
-      "sha256": "1ac0f57e8d89e0892dc6700906d150cbfc58e0928ed68298d6f0f530d0425111"
+      "bytes": 469,
+      "sha256": "ea2ce125e3b5ecb9bd66134549a3192ea1cf936e6c5c23a5387409c4f2cb3086"
+    },
+    {
+      "path": ".nojekyll",
+      "bytes": 35,
+      "sha256": "27500899701d38f6906fae048550d670bd1194d0869eab48422d9cb4588dd82b"
     },
     {
       "path": "Demo_Data_Coding/README.md",
@@ -14,8 +165,8 @@
     },
     {
       "path": "Demo_Data_Coding/Student/README.md",
-      "bytes": 2086,
-      "sha256": "aabaadde4e89c7576ac0e857bdab4684bf05b4a851e94dc280e4afa5cf0467fa"
+      "bytes": 2090,
+      "sha256": "63029e54fd47be1f4166ae4fbf0be0b7f03d3a94c6e9b3d44f702b40a80690df"
     },
     {
       "path": "Demo_Data_Coding/Student/Student.Rproj",
@@ -213,111 +364,52 @@
       "sha256": "782c470c76fd3786056f62f5e787c1618629fecf3758bffa884dc61792df76d5"
     },
     {
+      "path": "EDITING_GUIDE.md",
+      "bytes": 3898,
+      "sha256": "45b6c122d279a9df7f279d897078dd0762da0074dbd47a32561ccc2db1b1044b"
+    },
+    {
       "path": "FONT_POLICY.md",
-      "bytes": 644,
-      "sha256": "7724bbcae3f9f39665d947b02f532c7ef85ce91ee685d0e98e64a37c3a31f755"
+      "bytes": 398,
+      "sha256": "0ba1bd477a8f0e260637a80ecddb394c36973b40350bb2911890e8d06c031d43"
     },
     {
       "path": "README.md",
-      "bytes": 4596,
-      "sha256": "7c5d3a42c8f0678e669f73e1bc37cafc7ffb3bcb7f1aafc66792e003f8d89cd6"
-    },
-    {
-      "path": "Teaching Slides/Bo_tro_Truc_quan_hoa.pptx",
-      "bytes": 1500260,
-      "sha256": "9b163de30f150932db33914599bf74146d93b4dedf0e4afcd0f35def40f0c034"
-    },
-    {
-      "path": "Teaching Slides/Bo_tro_Ung_dung_chi_bao_vi_mo.pptx",
-      "bytes": 160671,
-      "sha256": "fa8d2e283392927a5f32a766bc0d62ecc5abc19e42396a017d1a45f35baf4c1a"
-    },
-    {
-      "path": "Teaching Slides/Chuong01_Tong_quan.pptx",
-      "bytes": 65363,
-      "sha256": "d7fa361d27a25cfed088085af9397e78484c3741d3a50ccf617d69979dd08e56"
-    },
-    {
-      "path": "Teaching Slides/Chuong02A_Gioi_thieu_R.pptx",
-      "bytes": 106913,
-      "sha256": "9e5c818b9c0e4b81f83a4ac46a01c55e47f53a6195082c2aa41ac09188c1fac3"
-    },
-    {
-      "path": "Teaching Slides/Chuong02B_Thong_ke_tuong_quan.pptx",
-      "bytes": 256445,
-      "sha256": "977b3b5fce2fc55a2ca834c7234c8b5003273067eccb8cdbf5529130855f3f70"
-    },
-    {
-      "path": "Teaching Slides/Chuong02C_Hoi_quy_kiem_dinh.pptx",
-      "bytes": 372315,
-      "sha256": "6ba1c9f43e220e8845fd6e6bb6b283ac04d6ce2b12d6d3ae5c0a15bb44fff2e2"
-    },
-    {
-      "path": "Teaching Slides/Chuong03_Logit_Probit.pptx",
-      "bytes": 431945,
-      "sha256": "3e910b93c4a5b70705946ebd23de784ffd0419e4d5a4527905db5bbb4868e27f"
-    },
-    {
-      "path": "Teaching Slides/Chuong04_Tobit.pptx",
-      "bytes": 531417,
-      "sha256": "1803d3e470bed0a4c5cae349621d5ed645839b635b96207baf436464b0b14798"
-    },
-    {
-      "path": "Teaching Slides/Chuong05_Multinomial_Logit.pptx",
-      "bytes": 527692,
-      "sha256": "47920c5e6fe40634aa5bd6c04a4053eae790b0c98c3e9acbb411459a110210c6"
-    },
-    {
-      "path": "Teaching Slides/Chuong06_Ordered_Logit.pptx",
-      "bytes": 64765,
-      "sha256": "872dff9df9b2993ca20b18abad78efcde3e6194bfdc8821278cff474a2f1d5e7"
-    },
-    {
-      "path": "Teaching Slides/Chuong07_Du_lieu_bang_hoi_quy_gop.pptx",
-      "bytes": 62892,
-      "sha256": "e1746085ba27a77821a5102887a0e8e482db941425870aa508f9a787695eb0dd"
-    },
-    {
-      "path": "Teaching Slides/Chuong08_FEM_REM.pptx",
-      "bytes": 478326,
-      "sha256": "3578e4a3584d3a6dd9675ae84feb4448cc24a57471aca8e1f76604e4f0115e07"
-    },
-    {
-      "path": "Teaching Slides/Demo_CH02A.pptx",
-      "bytes": 355740,
-      "sha256": "91e368a7dc9f8c888fa8730ddded82c521d6e4ec6ec0c597852bcde6692b14ec"
-    },
-    {
-      "path": "Teaching Slides/Demo_CH02B.pptx",
-      "bytes": 355788,
-      "sha256": "912b1d9c39318c978e3317d75526932b292fc7f311e670892f519463517a48a9"
-    },
-    {
-      "path": "Teaching Slides/Demo_CH02C.pptx",
-      "bytes": 355909,
-      "sha256": "6b2b090eeb269fa0d9355a07c40d7a4a088a4af1e4340f8ec8e30014d6cd7b2a"
+      "bytes": 3081,
+      "sha256": "ab0648ded648ed87291a5069c5165a74f73ebfa1053d53e3ed0b13b78f9e810d"
     },
     {
       "path": "UPLOAD_GUIDE.md",
-      "bytes": 6106,
-      "sha256": "91e0f30b2fb964141077702e7b9d23c618dea4e80022931c2daf3f20ec44e195"
+      "bytes": 5387,
+      "sha256": "8e242e22f49abddb7e28d91db034ce1d1ec37fb9b04e5ba6b61a671e4361c889"
+    },
+    {
+      "path": "downloads/Student_Materials.zip",
+      "bytes": 108977,
+      "sha256": "e7f3cf1ae708f0d76c81529c887781fc0dd0f3f62c0c7a035dbee238f581e5d7"
     },
     {
       "path": "handbook/Phan_tich_dinh_luong_R_Handbook.pdf",
-      "bytes": 4421198,
-      "sha256": "d6c47f20f373db0f12157a86a51b7229719db74f73619333eeeb04cf9c479ca6"
+      "bytes": 4417279,
+      "sha256": "d8ec663ac83019aa5630d948ec41814d5ffa4114bd32871214c4be361e69d8eb"
+    },
+    {
+      "path": "index.html",
+      "bytes": 2898905,
+      "sha256": "d8311439b9d9db4978c5e1a2a5f69e8389643033b215dbdf01304815a5d775fc"
     },
     {
       "path": "SHA256SUMS.txt",
-      "bytes": 6638,
-      "sha256": "d51f144d18d84b2c08cbfaf6b4904e914fa5e14e49fb35d0ed0d0aff88c2953e"
+      "bytes": 5345,
+      "sha256": "938abd7858be1ccd62fe0fdaa3226c54652174e467186822013713028b6b0175"
     }
   ],
   "counts": {
     "student_csv": 11,
     "analysis_R": 11,
-    "slide_decks": 15,
-    "book_pdf": 1
+    "slide_decks": 0,
+    "book_pdf": 1,
+    "student_zip": 1
   },
-  "note": "Manifest lists every payload file plus SHA256SUMS.txt; the manifest excludes itself."
+  "note": "Payload and checksum file listed; manifest excludes itself."
 }
