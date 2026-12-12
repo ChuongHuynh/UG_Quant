@@ -1,0 +1,323 @@
+{
+  "prepared_date": "2026-12-12",
+  "purpose": "Student-facing GitHub upload package",
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 381,
+      "sha256": "1ac0f57e8d89e0892dc6700906d150cbfc58e0928ed68298d6f0f530d0425111"
+    },
+    {
+      "path": "Demo_Data_Coding/README.md",
+      "bytes": 294,
+      "sha256": "2cb631b6c546e45fc65eb3d86ecc31a5febb90c4cf92d9fe9bebb79e840c8644"
+    },
+    {
+      "path": "Demo_Data_Coding/Student/README.md",
+      "bytes": 2086,
+      "sha256": "aabaadde4e89c7576ac0e857bdab4684bf05b4a851e94dc280e4afa5cf0467fa"
+    },
+    {
+      "path": "Demo_Data_Coding/Student/Student.Rproj",
+      "bytes": 190,
+      "sha256": "826f654e0d0eee1ede4be6707d554e549d37d39cead057600e57ab3e11acccb4"
+    },
+    {
+      "path": "Demo_Data_Coding/Student/analysis/ch02a_analysis.R",
+      "bytes": 1297,
+      "sha256": "4b429959194102dde3895efd1dd124f7e7fd976216a0bfe8c8c555c067581f0d"
+    },
+    {
+      "path": "Demo_Data_Coding/Student/analysis/ch02b_analysis.R",
+      "bytes": 1390,
+      "sha256": "1d93de90218398ee136ac0b186f81109734aba24fdbcd9a4b0640e9de529b409"
+    },
+    {
+      "path": "Demo_Data_Coding/Student/analysis/ch02c_analysis.R",
+      "bytes": 1395,
+      "sha256": "0018fa9c0ea69bedf90b6588402a294c739f667eaf1cb09ec0a9081172455f72"
+    },
+    {
+      "path": "Demo_Data_Coding/Student/analysis/ch03_analysis.R",
+      "bytes": 1457,
+      "sha256": "f8cdb4070369427c6dd660c23dae7f4597b73f225a78ca8ded35710cb92ea983"
+    },
+    {
+      "path": "Demo_Data_Coding/Student/analysis/ch04_analysis.R",
+      "bytes": 1313,
+      "sha256": "39e0131afa1c91b27cf7a8e1cb8987946fe07d90f536d9d15034fed7fd95e0ce"
+    },
+    {
+      "path": "Demo_Data_Coding/Student/analysis/ch05_analysis.R",
+      "bytes": 1370,
+      "sha256": "4c518e55c710247ead4d342089ce34d99513865abd5e50fdbf932ff2d5421dc9"
+    },
+    {
+      "path": "Demo_Data_Coding/Student/analysis/ch06_analysis.R",
+      "bytes": 1385,
+      "sha256": "dec26354150974405610738d912d890e6b5d5a6d9843ef75fd0965df8e5ab637"
+    },
+    {
+      "path": "Demo_Data_Coding/Student/analysis/ch07_analysis.R",
+      "bytes": 1348,
+      "sha256": "b7a7e4540672fd7b4778e54688ee8e09ae57cd00f3ab28d0dddfe0584d3199b1"
+    },
+    {
+      "path": "Demo_Data_Coding/Student/analysis/ch08_analysis.R",
+      "bytes": 1605,
+      "sha256": "48cd58798f12babf4afd7fe5f32f56c1dc49ee967e37aa08099c8db82562b07c"
+    },
+    {
+      "path": "Demo_Data_Coding/Student/analysis/supp_a_analysis.R",
+      "bytes": 1339,
+      "sha256": "5bea12d4f32ee5c71e9856a646030cea244d5dea61fdf52717fec56f9e22f8c6"
+    },
+    {
+      "path": "Demo_Data_Coding/Student/analysis/supp_b_analysis.R",
+      "bytes": 1354,
+      "sha256": "8ae61e53371b19068a20db33b15982190025d1df743b659e8cb7a010212e2d91"
+    },
+    {
+      "path": "Demo_Data_Coding/Student/data/ch02a.csv",
+      "bytes": 3457,
+      "sha256": "cd2db507c3343c8453a35cda423c8906891ca31a7640fd0bd6f282b14abe8ea8"
+    },
+    {
+      "path": "Demo_Data_Coding/Student/data/ch02b.csv",
+      "bytes": 3457,
+      "sha256": "cd2db507c3343c8453a35cda423c8906891ca31a7640fd0bd6f282b14abe8ea8"
+    },
+    {
+      "path": "Demo_Data_Coding/Student/data/ch02c.csv",
+      "bytes": 3457,
+      "sha256": "cd2db507c3343c8453a35cda423c8906891ca31a7640fd0bd6f282b14abe8ea8"
+    },
+    {
+      "path": "Demo_Data_Coding/Student/data/ch03.csv",
+      "bytes": 9057,
+      "sha256": "2bc3ed592c457b28f331d9902b85e1190bb0b4c8f1853485f8ca0a9dbd9fb45f"
+    },
+    {
+      "path": "Demo_Data_Coding/Student/data/ch04.csv",
+      "bytes": 17186,
+      "sha256": "99bef2d6b95419344e492d7089b92b7896ee6061218719328a8790b450e7ee54"
+    },
+    {
+      "path": "Demo_Data_Coding/Student/data/ch05.csv",
+      "bytes": 10092,
+      "sha256": "156d36f078cdc67ae08b3c0e5ad56cc06ed568a1b60bff2e4f8405c1ecb515f8"
+    },
+    {
+      "path": "Demo_Data_Coding/Student/data/ch06.csv",
+      "bytes": 11988,
+      "sha256": "85885a5e7921359cd1518476f26272b29ed7b071556d7214f8e2efaecec0b7b8"
+    },
+    {
+      "path": "Demo_Data_Coding/Student/data/ch07.csv",
+      "bytes": 21331,
+      "sha256": "d5b6effeefcb18acae367fe50245509831d930145809e9282e88a9118d99faf7"
+    },
+    {
+      "path": "Demo_Data_Coding/Student/data/ch08.csv",
+      "bytes": 21331,
+      "sha256": "d5b6effeefcb18acae367fe50245509831d930145809e9282e88a9118d99faf7"
+    },
+    {
+      "path": "Demo_Data_Coding/Student/data/supp_a.csv",
+      "bytes": 14903,
+      "sha256": "65f38627966c585496dfa8c3e1842933357d9597eaaa93c4bbf9924145322519"
+    },
+    {
+      "path": "Demo_Data_Coding/Student/data/supp_b.csv",
+      "bytes": 4166,
+      "sha256": "1b54b6de57ae598379a8ba2d973a675a22ff91dd28bfd581bda362913f79aaa1"
+    },
+    {
+      "path": "Demo_Data_Coding/Student/results/ch02a/results.txt",
+      "bytes": 1551,
+      "sha256": "922496af4719da7b39048395257ac4cd674689ec30b78d3aaf6f39f1bccf2604"
+    },
+    {
+      "path": "Demo_Data_Coding/Student/results/ch02b/demo.pdf",
+      "bytes": 5986,
+      "sha256": "1a561936108847c19397986501b12bfc58a2f480e7bfb463e530d6f771bef639"
+    },
+    {
+      "path": "Demo_Data_Coding/Student/results/ch02b/results.txt",
+      "bytes": 1256,
+      "sha256": "34d58e8e6ef4f10388760aa5614781d68537ce0e03c7fa26770edee343ebac0e"
+    },
+    {
+      "path": "Demo_Data_Coding/Student/results/ch02c/demo.pdf",
+      "bytes": 17403,
+      "sha256": "82f8e30bab17377a8a1bc37034d0266dd0e7bf4d1a6fb5ee7c0057061f511e8b"
+    },
+    {
+      "path": "Demo_Data_Coding/Student/results/ch02c/results.txt",
+      "bytes": 1813,
+      "sha256": "b065e4951505ed00dfa274c319778f816715ac23b4b29cbd27fe3c84462350a4"
+    },
+    {
+      "path": "Demo_Data_Coding/Student/results/ch03/results.txt",
+      "bytes": 1969,
+      "sha256": "0398a29e8f0d085434adeb5da2d31cea35201662ece8585d8ffcf5501da567e3"
+    },
+    {
+      "path": "Demo_Data_Coding/Student/results/ch04/results.txt",
+      "bytes": 1941,
+      "sha256": "944cef32d5d345f80da970c3393f2cdd5c8bb4a37aa73e30f2784300059f577e"
+    },
+    {
+      "path": "Demo_Data_Coding/Student/results/ch05/results.txt",
+      "bytes": 1132,
+      "sha256": "97ec867bcafac6b70792a7fcb90d4e7002af0e81803c0be6cb23ff599f613313"
+    },
+    {
+      "path": "Demo_Data_Coding/Student/results/ch06/results.txt",
+      "bytes": 1130,
+      "sha256": "5aa0de2d9a2e710490874d70dfc6e53bac2008d80fe23b4958839102e87e4218"
+    },
+    {
+      "path": "Demo_Data_Coding/Student/results/ch07/results.txt",
+      "bytes": 2250,
+      "sha256": "08f41a9b9a64460ac60259cc4c169355ff1dc9499ebee775c113d7dbe6572694"
+    },
+    {
+      "path": "Demo_Data_Coding/Student/results/ch08/results.txt",
+      "bytes": 1500,
+      "sha256": "3328fe68110bd7febba213b70207b9e29be2b5d962ac836aeacbde73cd823636"
+    },
+    {
+      "path": "Demo_Data_Coding/Student/results/supp_a/results.txt",
+      "bytes": 2483,
+      "sha256": "7c106f30bc14309130e65d235191f73f8523d70f7442f2c7177ee14aa3a74853"
+    },
+    {
+      "path": "Demo_Data_Coding/Student/results/supp_b/demo.pdf",
+      "bytes": 5620,
+      "sha256": "9264f372e3b972e2bb1931726f82286a624847e062c3648971b95ac9ad7b60ce"
+    },
+    {
+      "path": "Demo_Data_Coding/Student/results/supp_b/results.txt",
+      "bytes": 1230,
+      "sha256": "6a693509f1b1da308f092dca384316ace0337faf94d8cff21efba47398e9cd94"
+    },
+    {
+      "path": "Demo_Data_Coding/Student/run_all.R",
+      "bytes": 559,
+      "sha256": "42af171c5671deb67f78515ae3ed3c355a51651ea003605e1f3bd5eba42944b5"
+    },
+    {
+      "path": "Demo_Data_Coding/Student/student_manifest.json",
+      "bytes": 16894,
+      "sha256": "782c470c76fd3786056f62f5e787c1618629fecf3758bffa884dc61792df76d5"
+    },
+    {
+      "path": "FONT_POLICY.md",
+      "bytes": 644,
+      "sha256": "7724bbcae3f9f39665d947b02f532c7ef85ce91ee685d0e98e64a37c3a31f755"
+    },
+    {
+      "path": "README.md",
+      "bytes": 4596,
+      "sha256": "7c5d3a42c8f0678e669f73e1bc37cafc7ffb3bcb7f1aafc66792e003f8d89cd6"
+    },
+    {
+      "path": "Teaching Slides/Bo_tro_Truc_quan_hoa.pptx",
+      "bytes": 1500260,
+      "sha256": "9b163de30f150932db33914599bf74146d93b4dedf0e4afcd0f35def40f0c034"
+    },
+    {
+      "path": "Teaching Slides/Bo_tro_Ung_dung_chi_bao_vi_mo.pptx",
+      "bytes": 160671,
+      "sha256": "fa8d2e283392927a5f32a766bc0d62ecc5abc19e42396a017d1a45f35baf4c1a"
+    },
+    {
+      "path": "Teaching Slides/Chuong01_Tong_quan.pptx",
+      "bytes": 65363,
+      "sha256": "d7fa361d27a25cfed088085af9397e78484c3741d3a50ccf617d69979dd08e56"
+    },
+    {
+      "path": "Teaching Slides/Chuong02A_Gioi_thieu_R.pptx",
+      "bytes": 106913,
+      "sha256": "9e5c818b9c0e4b81f83a4ac46a01c55e47f53a6195082c2aa41ac09188c1fac3"
+    },
+    {
+      "path": "Teaching Slides/Chuong02B_Thong_ke_tuong_quan.pptx",
+      "bytes": 256445,
+      "sha256": "977b3b5fce2fc55a2ca834c7234c8b5003273067eccb8cdbf5529130855f3f70"
+    },
+    {
+      "path": "Teaching Slides/Chuong02C_Hoi_quy_kiem_dinh.pptx",
+      "bytes": 372315,
+      "sha256": "6ba1c9f43e220e8845fd6e6bb6b283ac04d6ce2b12d6d3ae5c0a15bb44fff2e2"
+    },
+    {
+      "path": "Teaching Slides/Chuong03_Logit_Probit.pptx",
+      "bytes": 431945,
+      "sha256": "3e910b93c4a5b70705946ebd23de784ffd0419e4d5a4527905db5bbb4868e27f"
+    },
+    {
+      "path": "Teaching Slides/Chuong04_Tobit.pptx",
+      "bytes": 531417,
+      "sha256": "1803d3e470bed0a4c5cae349621d5ed645839b635b96207baf436464b0b14798"
+    },
+    {
+      "path": "Teaching Slides/Chuong05_Multinomial_Logit.pptx",
+      "bytes": 527692,
+      "sha256": "47920c5e6fe40634aa5bd6c04a4053eae790b0c98c3e9acbb411459a110210c6"
+    },
+    {
+      "path": "Teaching Slides/Chuong06_Ordered_Logit.pptx",
+      "bytes": 64765,
+      "sha256": "872dff9df9b2993ca20b18abad78efcde3e6194bfdc8821278cff474a2f1d5e7"
+    },
+    {
+      "path": "Teaching Slides/Chuong07_Du_lieu_bang_hoi_quy_gop.pptx",
+      "bytes": 62892,
+      "sha256": "e1746085ba27a77821a5102887a0e8e482db941425870aa508f9a787695eb0dd"
+    },
+    {
+      "path": "Teaching Slides/Chuong08_FEM_REM.pptx",
+      "bytes": 478326,
+      "sha256": "3578e4a3584d3a6dd9675ae84feb4448cc24a57471aca8e1f76604e4f0115e07"
+    },
+    {
+      "path": "Teaching Slides/Demo_CH02A.pptx",
+      "bytes": 355740,
+      "sha256": "91e368a7dc9f8c888fa8730ddded82c521d6e4ec6ec0c597852bcde6692b14ec"
+    },
+    {
+      "path": "Teaching Slides/Demo_CH02B.pptx",
+      "bytes": 355788,
+      "sha256": "912b1d9c39318c978e3317d75526932b292fc7f311e670892f519463517a48a9"
+    },
+    {
+      "path": "Teaching Slides/Demo_CH02C.pptx",
+      "bytes": 355909,
+      "sha256": "6b2b090eeb269fa0d9355a07c40d7a4a088a4af1e4340f8ec8e30014d6cd7b2a"
+    },
+    {
+      "path": "UPLOAD_GUIDE.md",
+      "bytes": 6106,
+      "sha256": "91e0f30b2fb964141077702e7b9d23c618dea4e80022931c2daf3f20ec44e195"
+    },
+    {
+      "path": "handbook/Phan_tich_dinh_luong_R_Handbook.pdf",
+      "bytes": 4421198,
+      "sha256": "d6c47f20f373db0f12157a86a51b7229719db74f73619333eeeb04cf9c479ca6"
+    },
+    {
+      "path": "SHA256SUMS.txt",
+      "bytes": 6638,
+      "sha256": "d51f144d18d84b2c08cbfaf6b4904e914fa5e14e49fb35d0ed0d0aff88c2953e"
+    }
+  ],
+  "counts": {
+    "student_csv": 11,
+    "analysis_R": 11,
+    "slide_decks": 15,
+    "book_pdf": 1
+  },
+  "note": "Manifest lists every payload file plus SHA256SUMS.txt; the manifest excludes itself."
+}

@@ -1,0 +1,169 @@
+[
+  {
+    "key": "ch02a",
+    "title": "Nhập và xử lý dữ liệu trong R",
+    "question": "Cách đọc dữ liệu, chọn biến, lọc quan sát và tạo chỉ báo là gì?",
+    "extension": "Dùng quy trình nhập và kiểm tra tương tự với Data_Wage_L1.dta; dữ liệu thực cần kiểm tra nhãn, kiểu biến và giá trị thiếu.",
+    "packages": [],
+    "variables": "id: mã hộ; edu: số năm học; urban: 0/1; size: số thành viên; income: thu nhập giả lập (triệu đồng/người/tháng).",
+    "interpret": "Đối chiếu số dòng sau khi đọc và sau lọc; phân biệt biến số, biến phân nhóm và biến mới tạo.",
+    "setup": "out_dir <- file.path(\"results\", \"ch02a\")\ndir.create(out_dir, recursive = TRUE, showWarnings = FALSE)\ncsv_file <- file.path(\"data\", \"ch02a.csv\")",
+    "read": "d <- read.csv(file.path(\"data\", \"ch02a.csv\"))\nstopifnot(!anyNA(d))",
+    "fit": "x <- read.csv(csv_file)\nx$area <- factor(x$urban, levels = 0:1,\n                 labels = c(\"Rural\", \"Urban\"))\nx$ln_income <- log(x$income)\nx_small <- subset(x, size <= 3,\n                  select = c(id, edu, area, income))\nprint(head(x)); print(str(x)); print(summary(x$income))\nprint(head(x_small))\nstopifnot(nrow(x) == 200, !anyNA(x$ln_income))",
+    "script": "ch02a_analysis.R",
+    "rows": 200
+  },
+  {
+    "key": "ch02b",
+    "title": "Thống kê mô tả, tương quan và kiểm định",
+    "question": "Thu nhập và học vấn có phân bố thế nào; hai khu vực có chênh lệch trung bình không?",
+    "extension": "VHLSS là phần mở rộng thực nghiệm: bổ sung cơ cấu nguồn thu, nhóm hộ và yêu cầu về thiết kế mẫu trước khi suy rộng.",
+    "packages": [],
+    "variables": "Cùng bộ hộ giả lập 200 quan sát như phần nhập dữ liệu.",
+    "interpret": "Dùng thống kê mô tả, biểu đồ và kiểm định để phân tích mẫu đã cung cấp. Chênh lệch quan sát và ý nghĩa thống kê cần được phân biệt với cơ chế nhân quả.",
+    "setup": "out_dir <- file.path(\"results\", \"ch02b\")\ndir.create(out_dir, recursive = TRUE, showWarnings = FALSE)\ncsv_file <- file.path(\"data\", \"ch02b.csv\")",
+    "read": "d <- read.csv(file.path(\"data\", \"ch02b.csv\"))\nstopifnot(!anyNA(d))",
+    "fit": "print(aggregate(income ~ urban, data = d,\n  FUN = function(x) c(n = length(x), mean = mean(x),\n                      median = median(x), sd = sd(x))))\nprint(cor(d[c(\"income\", \"edu\", \"size\")]))\nprint(t.test(income ~ urban, data = d))\npdf(file.path(out_dir, \"demo.pdf\"), width = 8, height = 5,\n    family = \"Palatino\")\nboxplot(income ~ urban, data = d, names = c(\"Rural\", \"Urban\"),\n        xlab = \"Area\", ylab = \"Simulated income\")\ndev.off()",
+    "script": "ch02b_analysis.R",
+    "rows": 200
+  },
+  {
+    "key": "ch02c",
+    "title": "Hồi quy tuyến tính và kiểm định",
+    "question": "Học vấn liên hệ với log thu nhập thế nào khi giữ các biến khác cố định?",
+    "extension": "Giữ nguyên phần VHLSS và khung các nhóm vốn như ứng dụng thực nghiệm; bổ sung kiểm tra đo lường, ngoại lệ, phương sai và giới hạn nhận dạng.",
+    "packages": [],
+    "variables": "income dương; log_income được tạo bằng hàm log; edu, urban, size là biến giải thích.",
+    "interpret": "Diễn giải hệ số học vấn trong mô hình log thu nhập khi giữ các biến còn lại cố định. Dùng exp(β) − 1 để biểu diễn tỷ lệ chênh lệch; kết quả phân tích dữ liệu sẵn có chưa xác định tác động nhân quả.",
+    "setup": "out_dir <- file.path(\"results\", \"ch02c\")\ndir.create(out_dir, recursive = TRUE, showWarnings = FALSE)\ncsv_file <- file.path(\"data\", \"ch02c.csv\")",
+    "read": "d <- read.csv(file.path(\"data\", \"ch02c.csv\"))\nstopifnot(!anyNA(d))",
+    "fit": "d$ln_income <- log(d$income)\nm0 <- lm(ln_income ~ edu, data = d)\nm1 <- lm(ln_income ~ edu + urban + size, data = d)\nprint(summary(m1)); print(anova(m0, m1))\nprint(confint(m1))\nstopifnot(nobs(m1) == nrow(d),\n          all(is.finite(coef(m1))))\npdf(file.path(out_dir, \"demo.pdf\"), width = 8, height = 5,\n    family = \"Palatino\")\nplot(fitted(m1), resid(m1), xlab = \"Fitted log income\",\n     ylab = \"Residual\"); abline(h = 0, lty = 2)\ndev.off()",
+    "script": "ch02c_analysis.R",
+    "rows": 200
+  },
+  {
+    "key": "ch03",
+    "title": "Logit và Probit cho lựa chọn nhị phân",
+    "question": "Thu nhập và học vấn gắn với xác suất tham gia một dịch vụ như thế nào?",
+    "extension": "Phân loại theo thu nhập trong VHLSS là ứng dụng mở rộng với nhiều biến và kiểm tra phân loại; không thay thế phân loại nghèo đa chiều chính thức.",
+    "packages": [],
+    "variables": "income: thu nhập chuẩn hóa theo đơn vị giả lập; edu: năm học; join: chỉ báo tham gia 0/1.",
+    "interpret": "Logit và Probit cho xác suất trong (0,1). AME của biến liên tục trong Logit là trung bình βp(1−p); không đọc hệ số như điểm phần trăm xác suất.",
+    "setup": "out_dir <- file.path(\"results\", \"ch03\")\ndir.create(out_dir, recursive = TRUE, showWarnings = FALSE)\ncsv_file <- file.path(\"data\", \"ch03.csv\")",
+    "read": "d <- read.csv(file.path(\"data\", \"ch03.csv\"))\nstopifnot(!anyNA(d))",
+    "fit": "ml <- glm(join ~ income + edu, data = d,\n          family = binomial(link = \"logit\"))\nmp <- glm(join ~ income + edu, data = d,\n          family = binomial(link = \"probit\"))\nprint(summary(ml)); print(summary(mp)); print(AIC(ml, mp))\nnew <- data.frame(income = c(2, 6), edu = 12)\nprint(predict(ml, new, type = \"response\"))\np <- predict(ml, type = \"response\")\name <- mean(p * (1 - p)) * coef(ml)[\"income\"]\nprint(c(AME_income = ame))\nstopifnot(ml$converged, all(p > 0 & p < 1),\n          coef(ml)[\"income\"] > 0)",
+    "script": "ch03_analysis.R",
+    "rows": 400
+  },
+  {
+    "key": "ch04",
+    "title": "Tobit với cơ chế kiểm duyệt đã biết",
+    "question": "Ước lượng biến tiềm ẩn khác hồi quy trực tiếp chi tiêu quan sát như thế nào?",
+    "extension": "mus16data là mở rộng thực nghiệm: nhiều giá trị bằng 0 chưa đủ để xác nhận kiểm duyệt; cần xét cơ chế chi tiêu, mẫu dùng cho biến log và mô hình thay thế.",
+    "packages": [
+      "VGAM"
+    ],
+    "variables": "income: thu nhập giả lập; spend: chi tiêu quan sát không âm; censored: chỉ báo quan sát tại giới hạn 0.",
+    "interpret": "Phân biệt hệ số của phương trình tiềm ẩn trong Tobit với hệ số OLS trên chi tiêu quan sát. Báo cáo tỷ lệ quan sát tại 0 và xem xét giả định của mô hình; chênh lệch hệ số chưa tự xác nhận độ chệch.",
+    "setup": "out_dir <- file.path(\"results\", \"ch04\")\ndir.create(out_dir, recursive = TRUE, showWarnings = FALSE)\ncsv_file <- file.path(\"data\", \"ch04.csv\")",
+    "read": "d <- read.csv(file.path(\"data\", \"ch04.csv\"))\nstopifnot(!anyNA(d))",
+    "fit": "mt <- VGAM::vglm(spend ~ income,\n                 family = VGAM::tobit(Lower = 0), data = d)\nmo <- lm(spend ~ income, data = d)\nprint(VGAM::summaryvglm(mt)); print(summary(mo))\nprint(mean(d$censored)); print(coef(mt, matrix = TRUE))\nb <- coef(mt, matrix = TRUE)\nstopifnot(all(is.finite(b)))",
+    "script": "ch04_analysis.R",
+    "rows": 500
+  },
+  {
+    "key": "ch05",
+    "title": "Multinomial Logit với ba phương án",
+    "question": "Thu nhập làm thay đổi xác suất đi xe buýt, xe đạp hoặc ô tô trong mô hình giả lập ra sao?",
+    "extension": "mus15data là ứng dụng mở rộng với bốn phương thức câu cá; cần xác định nhãn, nhóm tham chiếu, cấu trúc lựa chọn và giả định IIA.",
+    "packages": [
+      "nnet"
+    ],
+    "variables": "income: thu nhập chuẩn hóa; mode: Bike, Bus, Car không có thứ bậc; Bike là nhóm tham chiếu.",
+    "interpret": "Các xác suất trong mỗi hàng cộng bằng 1. exp(β) mô tả thay đổi tỷ số P(j)/P(Bike), không phải số nhân xác suất của phương án j.",
+    "setup": "out_dir <- file.path(\"results\", \"ch05\")\ndir.create(out_dir, recursive = TRUE, showWarnings = FALSE)\ncsv_file <- file.path(\"data\", \"ch05.csv\")",
+    "read": "d <- read.csv(file.path(\"data\", \"ch05.csv\"))\nstopifnot(!anyNA(d))\nd$mode <- factor(d$mode, levels = c(\"Bike\", \"Bus\", \"Car\"))",
+    "fit": "m <- nnet::multinom(mode ~ income, data = d, trace = FALSE)\nprint(summary(m)); print(exp(coef(m)))\nnew <- data.frame(income = c(1, 4))\np <- predict(m, newdata = new, type = \"probs\")\nprint(p)\nstopifnot(m$convergence == 0, all(p >= 0 & p <= 1),\n          max(abs(rowSums(p) - 1)) < 1e-10)",
+    "script": "ch05_analysis.R",
+    "rows": 450
+  },
+  {
+    "key": "ch06",
+    "title": "Ordered Logit với ba mức hài lòng",
+    "question": "Dịch vụ tốt hơn gắn với phân phối mức hài lòng ra sao trong dữ liệu có thứ bậc?",
+    "extension": "MASS::housing là phần mở rộng dùng dữ liệu quan sát có trọng số tần số. Giữ ví dụ hiện có và kiểm định tỷ lệ odds; Freq không phải trọng số thiết kế khảo sát.",
+    "packages": [
+      "MASS"
+    ],
+    "variables": "quality: chỉ báo chất lượng dịch vụ giả lập; sat: mức hài lòng Low < Medium < High. Thứ tự được khai báo trước khi ước lượng.",
+    "interpret": "Theo quy ước polr, hệ số dương gắn với xu hướng ở mức hài lòng cao hơn. Báo cáo các ngưỡng ước lượng, tỷ số odds và xác suất từng mức; cần đánh giá giả định tỷ lệ odds.",
+    "setup": "out_dir <- file.path(\"results\", \"ch06\")\ndir.create(out_dir, recursive = TRUE, showWarnings = FALSE)\ncsv_file <- file.path(\"data\", \"ch06.csv\")",
+    "read": "d <- read.csv(file.path(\"data\", \"ch06.csv\"))\nstopifnot(!anyNA(d))\nd$sat <- ordered(d$sat, levels = c(\"Low\", \"Medium\", \"High\"))",
+    "fit": "m <- MASS::polr(sat ~ quality, data = d,\n                method = \"logistic\", Hess = TRUE)\nprint(summary(m)); print(exp(coef(m)))\nnew <- data.frame(quality = c(-1, 1))\np <- predict(m, newdata = new, type = \"probs\")\nprint(p)\nstopifnot(m$convergence == 0,\n          max(abs(rowSums(p) - 1)) < 1e-10)",
+    "script": "ch06_analysis.R",
+    "rows": 500
+  },
+  {
+    "key": "ch07",
+    "title": "Dữ liệu bảng và hồi quy gộp",
+    "question": "Cấu trúc bảng và ảnh hưởng cá nhân làm thay đổi cách đọc hồi quy gộp thế nào?",
+    "extension": "Dữ liệu quản trị và quy mô kinh tế là phần thực nghiệm với khóa quốc gia–năm, dữ liệu thiếu, đơn vị đo và giả định cần được kiểm tra.",
+    "packages": [
+      "plm"
+    ],
+    "variables": "60 đơn vị × 6 kỳ; id và time là khóa; x, z là biến giải thích; y là kết quả giả lập.",
+    "interpret": "Khai báo khóa đơn vị–thời gian và kiểm tra bảng cân bằng trước khi ước lượng. Hồi quy gộp có thể kết hợp biến thiên giữa và trong đơn vị; lựa chọn mô hình cần xem xét ảnh hưởng cá nhân.",
+    "setup": "out_dir <- file.path(\"results\", \"ch07\")\ndir.create(out_dir, recursive = TRUE, showWarnings = FALSE)\ncsv_file <- file.path(\"data\", \"ch07.csv\")",
+    "read": "d <- read.csv(file.path(\"data\", \"ch07.csv\"))\nstopifnot(!anyNA(d))",
+    "fit": "print(head(d, 8)); print(table(table(d$id)))\npooled <- lm(y ~ x + z, data = d)\nprint(summary(pooled))\npd <- plm::pdata.frame(d, index = c(\"id\", \"time\"))\nprint(plm::pdim(pd))\nmp <- plm::plm(y ~ x + z, data = pd, model = \"pooling\")\nprint(plm::plmtest(mp, effect = \"individual\", type = \"bp\"))\nstopifnot(all(is.finite(coef(mp))))",
+    "script": "ch07_analysis.R",
+    "rows": 360
+  },
+  {
+    "key": "ch08",
+    "title": "FEM, REM và lựa chọn mô hình",
+    "question": "FEM và REM khác hồi quy gộp thế nào khi ảnh hưởng cá nhân tương quan với x?",
+    "extension": "PSID và các mô hình tiền lương hiện có là phần mở rộng thực nghiệm, có biến không đổi theo thời gian, nhiều đặc tả và chẩn đoán sai số.",
+    "packages": [
+      "plm",
+      "lmtest"
+    ],
+    "variables": "Dùng cùng bộ bảng 60 đơn vị × 6 kỳ của phần hồi quy gộp; βx = 0,5 và βz = 0,3.",
+    "interpret": "Đối chiếu Pooled OLS, FEM và REM trên cùng mẫu. FEM kiểm soát ảnh hưởng cá nhân không đổi theo thời gian; kiểm định Hausman hỗ trợ đánh giá giả định, không tự chứng minh một mô hình đúng.",
+    "setup": "out_dir <- file.path(\"results\", \"ch08\")\ndir.create(out_dir, recursive = TRUE, showWarnings = FALSE)\ncsv_file <- file.path(\"data\", \"ch08.csv\")",
+    "read": "d <- read.csv(file.path(\"data\", \"ch08.csv\"))\nstopifnot(!anyNA(d))",
+    "fit": "pd <- plm::pdata.frame(d, index = c(\"id\", \"time\"))\nmp <- plm::plm(y ~ x + z, data = pd, model = \"pooling\")\nmf <- plm::plm(y ~ x + z, data = pd, model = \"within\")\nmr <- plm::plm(y ~ x + z, data = pd, model = \"random\")\nprint(cbind(Pooled = coef(mp)[c(\"x\", \"z\")],\n            FEM = coef(mf), REM = coef(mr)[c(\"x\", \"z\")]))\nprint(plm::phtest(mf, mr))\nprint(lmtest::coeftest(mf, vcov. = plm::vcovHC(mf,\n  method = \"arellano\", type = \"HC1\", cluster = \"group\")))\nstopifnot(all(is.finite(coef(mf))))",
+    "script": "ch08_analysis.R",
+    "rows": 360
+  },
+  {
+    "key": "supp_a",
+    "title": "Ứng dụng chỉ báo vĩ mô trên bảng giả lập",
+    "question": "Chỉ báo thể chế giả lập liên hệ với log quy mô kinh tế thế nào khi kiểm soát quốc gia và năm?",
+    "extension": "Dữ liệu quốc gia hiện có là phần mở rộng thực nghiệm; cần xem lại đo lường GDP, nội sinh và phụ thuộc giữa quốc gia.",
+    "packages": [
+      "plm"
+    ],
+    "variables": "30 quốc gia giả × 8 năm; gov: chỉ báo chuẩn hóa giả; invest: đầu tư chuẩn hóa giả; lngdp: log chỉ số quy mô giả lập.",
+    "interpret": "Tất cả quốc gia và chỉ báo trong demo là giả lập; không diễn giải thành bằng chứng về nền kinh tế thực. Mô hình hai chiều kiểm soát thành phần quốc gia và xu hướng năm trong thiết kế.",
+    "setup": "out_dir <- file.path(\"results\", \"supp_a\")\ndir.create(out_dir, recursive = TRUE, showWarnings = FALSE)\ncsv_file <- file.path(\"data\", \"supp_a.csv\")",
+    "read": "d <- read.csv(file.path(\"data\", \"supp_a.csv\"))\nstopifnot(!anyNA(d))",
+    "fit": "pd <- plm::pdata.frame(d, index = c(\"id\", \"year\"))\nmp <- plm::plm(lngdp ~ gov + invest, data = pd,\n               model = \"pooling\")\nmf <- plm::plm(lngdp ~ gov + invest, data = pd,\n               model = \"within\", effect = \"twoways\")\nprint(summary(mp)); print(summary(mf))\nstopifnot(all(is.finite(coef(mf))))",
+    "script": "supp_a_analysis.R",
+    "rows": 240
+  },
+  {
+    "key": "supp_b",
+    "title": "Trực quan hóa dữ liệu giao dịch giả lập",
+    "question": "Biểu đồ nào thể hiện tổng doanh thu và chênh lệch giữa hai nhóm khách hàng theo thành phố?",
+    "extension": "Supermarket Transactions, GGally, dumbbell và biểu đồ tương tác là phần mở rộng với dữ liệu và kỹ thuật trình bày phong phú hơn.",
+    "packages": [],
+    "variables": "240 giao dịch; city: 4 thành phố giả; group: A/B; revenue: doanh thu dương theo đơn vị giả lập.",
+    "interpret": "Tổng hợp doanh thu trước khi vẽ; giữ đơn vị và nhóm so sánh rõ ràng. Tổng doanh thu từ bảng nhóm phải khớp tổng giao dịch.",
+    "setup": "out_dir <- file.path(\"results\", \"supp_b\")\ndir.create(out_dir, recursive = TRUE, showWarnings = FALSE)\ncsv_file <- file.path(\"data\", \"supp_b.csv\")",
+    "read": "d <- read.csv(file.path(\"data\", \"supp_b.csv\"))\nstopifnot(!anyNA(d))",
+    "fit": "s <- aggregate(revenue ~ city + group, d, sum)\nprint(s)\nmat <- xtabs(revenue ~ group + city, data = s)\npdf(file.path(out_dir, \"demo.pdf\"), width = 8, height = 5,\n    family = \"Palatino\")\nbarplot(mat, beside = TRUE, legend.text = rownames(mat),\n        col = c(\"#4C78A8\", \"#F58518\"),\n        xlab = \"City\", ylab = \"Simulated revenue\")\ndev.off()\nstopifnot(abs(sum(s$revenue) - sum(d$revenue)) < 1e-8)",
+    "script": "supp_b_analysis.R",
+    "rows": 240
+  }
+]
